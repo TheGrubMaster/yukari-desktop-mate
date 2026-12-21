@@ -1,0 +1,133 @@
+name: Publish Yukari downloads
+on:
+  push:
+    branches: [main]
+    paths: ['.github/release-version']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yukari-release
+  cancel-in-progress: false
+
+jobs:
+  packages:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check release version
+        id: version
+        run: |
+          version=$(cat .github/release-version)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          grep -Fx "pkgver=$version" PKGBUILD
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Build and verify Arch package and Windows launcher ZIP
+        run: |
+          python3 release.py
+          test -s "dist/Yukari-Windows-$(cat .github/release-version).zip"
+          test -s "dist/desktop-goblin-$(cat .github/release-version)-1-any.pkg.tar.zst"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: packages
+          path: |
+            dist/*.pkg.tar.zst
+            dist/Yukari-Windows-*.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+
+  windows:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-windows.txt "pyinstaller>=6.12,<7"
+      - run: python -m unittest -v test_portable.py
+      - name: Build and smoke-test the standalone app
+        run: python build_windows.py
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: standalone
+          path: dist/Yukari.exe
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+
+  release:
+    needs: [packages, windows]
+    if: ${{ !cancelled() && needs.packages.result == 'success' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: packages
+          path: assets
+      - if: needs.windows.result == 'success'
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: standalone
+          path: assets
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.packages.outputs.version }}
+        run: |
+          set -euo pipefail
+          cd assets
+          arch="desktop-goblin-$VERSION-1-any.pkg.tar.zst"
+          zip="Yukari-Windows-$VERSION.zip"
+          files=("$arch" "$zip")
+          {
+            echo "## Arch Linux"
+            echo "Quit Yukari first. Download **$arch** and leave it compressed. In Dolphin open the download folder, press F4 and run"
+            echo
+            echo "\`\`\`fish"
+            echo "sudo pacman -U ./$arch && pacman -Q desktop-goblin && desktop-goblin"
+            echo "\`\`\`"
+            echo
+            echo "## Windows 10 and 11"
+            if [[ -s Yukari.exe ]]; then
+              mv Yukari.exe "Yukari-$VERSION-Windows-x64.exe"
+              files+=("Yukari-$VERSION-Windows-x64.exe")
+              echo "Download **Yukari-$VERSION-Windows-x64.exe** for the standalone app. No separate Python installation is needed."
+              echo
+            fi
+            echo "For the Python version, extract **$zip** and run **Start Yukari.cmd**. Requires Python 3.10+ with Tk and internet on first launch."
+            echo
+            echo "## Playing War Thunder"
+            echo "Use the direct local connection to play without screen capture. For a headpat, move your mouse over her hair for three seconds without clicking."
+            echo
+            echo "Unofficial fan project. The packages are unsigned. See [asset notes](https://github.com/$GH_REPO/blob/$GITHUB_SHA/ASSET-NOTICE.txt) and SHA256SUMS below."
+          } > ../notes.md
+          sha256sum "${files[@]}" | tee SHA256SUMS
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Yukari $VERSION" --notes-file ../notes.md "${files[@]}" SHA256SUMS
+      - name: Download published files and verify their checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.packages.outputs.version }}
+        run: |
+          gh release view "v$VERSION" --json url,assets,isDraft
+          gh release download "v$VERSION" --dir verify
+          cd verify
+          cmp SHA256SUMS ../assets/SHA256SUMS
+          sha256sum -c ../assets/SHA256SUMS
