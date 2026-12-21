@@ -1,0 +1,26 @@
+name: Build Yukari for Windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-windows.txt "pyinstaller>=6.12,<7"
+      - run: python -m unittest -v test_portable.py
+      - run: python build_windows.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Yukari-Windows-x64
+          path: |
+            dist/Yukari.exe
+            ASSET-NOTICE.txt
+          if-no-files-found: error

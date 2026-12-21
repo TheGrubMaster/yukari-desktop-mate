@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python /usr/lib/desktop-goblin/pet.py "$@"

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv*/
+*.pkg.tar.*
+*.zip
+*.spec
+dist/
+build/
+src/
+pkg/
+.test-config/

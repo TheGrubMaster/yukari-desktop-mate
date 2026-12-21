@@ -1,0 +1,16 @@
+Desktop Goblin — personal prototype
+
+character.webp is the character artwork supplied by the requester.
+The original file has been included unchanged. The artwork's rights and
+license were not specified. Do not redistribute it without the appropriate
+permission from its rights holder.
+
+animation-atlas.png, rage-atlas.png, blush-atlas.png, hobby-atlas.png, expression-atlas.png, social-atlas.png, scout-atlas.png, snack-jump-atlas.png mood-atlas.png, point-atlas.png, field-atlas.png and mood-v15-atlas.png contain generated additional poses based on the
+requester's character reference, intended for the same personal prototype.
+The referenced character's rights are not granted by this package.
+
+app-icon-48.png, app-icon-256.png and app-icon-512.png are resized PNG
+versions of the application icon supplied by the requester.
+
+The accompanying custom Python implementation was created for this request.
+No license over the character artwork is granted by this package.

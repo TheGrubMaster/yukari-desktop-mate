@@ -1,0 +1,658 @@
+{
+  "walk_1": {
+    "rect": [
+      0,
+      0,
+      355,
+      444
+    ],
+    "height_scale": 1.0
+  },
+  "walk_2": {
+    "rect": [
+      355,
+      0,
+      710,
+      444
+    ],
+    "height_scale": 1.0
+  },
+  "walk_3": {
+    "rect": [
+      710,
+      0,
+      1064,
+      444
+    ],
+    "height_scale": 1.0
+  },
+  "walk_4": {
+    "rect": [
+      1064,
+      0,
+      1419,
+      444
+    ],
+    "height_scale": 1.0
+  },
+  "blink": {
+    "rect": [
+      1419,
+      0,
+      1774,
+      444
+    ],
+    "height_scale": 1.0
+  },
+  "wave_1": {
+    "rect": [
+      0,
+      444,
+      355,
+      887
+    ],
+    "height_scale": 1.0
+  },
+  "wave_2": {
+    "rect": [
+      355,
+      444,
+      710,
+      887
+    ],
+    "height_scale": 1.0
+  },
+  "wave_3": {
+    "rect": [
+      710,
+      444,
+      1064,
+      887
+    ],
+    "height_scale": 1.0
+  },
+  "sit": {
+    "rect": [
+      1064,
+      444,
+      1419,
+      887
+    ],
+    "height_scale": 0.76
+  },
+  "sleep": {
+    "rect": [
+      1419,
+      444,
+      1774,
+      887
+    ],
+    "height_scale": 0.66
+  },
+  "rage_1": {
+    "atlas": "rage-atlas.png",
+    "rect": [
+      0,
+      0,
+      543,
+      724
+    ],
+    "height_scale": 1
+  },
+  "rage_2": {
+    "atlas": "rage-atlas.png",
+    "rect": [
+      543,
+      0,
+      1086,
+      724
+    ],
+    "height_scale": 1
+  },
+  "rage_3": {
+    "atlas": "rage-atlas.png",
+    "rect": [
+      1086,
+      0,
+      1629,
+      724
+    ],
+    "height_scale": 1
+  },
+  "rage_4": {
+    "atlas": "rage-atlas.png",
+    "rect": [
+      1629,
+      0,
+      2172,
+      724
+    ],
+    "height_scale": 1
+  },
+  "blush_1": {
+    "atlas": "blush-atlas.png",
+    "rect": [
+      0,
+      0,
+      543,
+      724
+    ],
+    "height_scale": 1
+  },
+  "blush_2": {
+    "atlas": "blush-atlas.png",
+    "rect": [
+      543,
+      0,
+      1086,
+      724
+    ],
+    "height_scale": 1
+  },
+  "blush_3": {
+    "atlas": "blush-atlas.png",
+    "rect": [
+      1086,
+      0,
+      1629,
+      724
+    ],
+    "height_scale": 1
+  },
+  "blush_4": {
+    "atlas": "blush-atlas.png",
+    "rect": [
+      1629,
+      0,
+      2172,
+      724
+    ],
+    "height_scale": 1
+  },
+  "read_1": {
+    "atlas": "hobby-atlas.png",
+    "rect": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "height_scale": 1
+  },
+  "read_2": {
+    "atlas": "hobby-atlas.png",
+    "rect": [
+      512,
+      0,
+      1024,
+      512
+    ],
+    "height_scale": 1
+  },
+  "tea_1": {
+    "atlas": "hobby-atlas.png",
+    "rect": [
+      1024,
+      0,
+      1536,
+      512
+    ],
+    "height_scale": 1
+  },
+  "tea_2": {
+    "atlas": "hobby-atlas.png",
+    "rect": [
+      0,
+      512,
+      512,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "model_1": {
+    "atlas": "hobby-atlas.png",
+    "rect": [
+      512,
+      512,
+      1024,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "model_2": {
+    "atlas": "hobby-atlas.png",
+    "rect": [
+      1024,
+      512,
+      1536,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "salute_1": {
+    "atlas": "expression-atlas.png",
+    "rect": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "height_scale": 1
+  },
+  "salute_2": {
+    "atlas": "expression-atlas.png",
+    "rect": [
+      512,
+      0,
+      1024,
+      512
+    ],
+    "height_scale": 1
+  },
+  "cheer_1": {
+    "atlas": "expression-atlas.png",
+    "rect": [
+      1024,
+      0,
+      1536,
+      512
+    ],
+    "height_scale": 1
+  },
+  "cheer_2": {
+    "atlas": "expression-atlas.png",
+    "rect": [
+      0,
+      512,
+      512,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "yawn_1": {
+    "atlas": "expression-atlas.png",
+    "rect": [
+      512,
+      512,
+      1024,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "yawn_2": {
+    "atlas": "expression-atlas.png",
+    "rect": [
+      1024,
+      512,
+      1536,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "pat_1": {
+    "atlas": "social-atlas.png",
+    "rect": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "height_scale": 1
+  },
+  "pat_2": {
+    "atlas": "social-atlas.png",
+    "rect": [
+      512,
+      0,
+      1024,
+      512
+    ],
+    "height_scale": 1
+  },
+  "highfive_1": {
+    "atlas": "social-atlas.png",
+    "rect": [
+      1024,
+      0,
+      1536,
+      512
+    ],
+    "height_scale": 1
+  },
+  "highfive_2": {
+    "atlas": "social-atlas.png",
+    "rect": [
+      0,
+      512,
+      512,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "gift_1": {
+    "atlas": "social-atlas.png",
+    "rect": [
+      512,
+      512,
+      1024,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "gift_2": {
+    "atlas": "social-atlas.png",
+    "rect": [
+      1024,
+      512,
+      1536,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "scout_1": {
+    "atlas": "scout-atlas.png",
+    "rect": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "height_scale": 1
+  },
+  "scout_2": {
+    "atlas": "scout-atlas.png",
+    "rect": [
+      512,
+      0,
+      1024,
+      512
+    ],
+    "height_scale": 1
+  },
+  "notes_1": {
+    "atlas": "scout-atlas.png",
+    "rect": [
+      1024,
+      0,
+      1536,
+      512
+    ],
+    "height_scale": 1
+  },
+  "notes_2": {
+    "atlas": "scout-atlas.png",
+    "rect": [
+      0,
+      512,
+      512,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "dance_1": {
+    "atlas": "scout-atlas.png",
+    "rect": [
+      512,
+      512,
+      1024,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "dance_2": {
+    "atlas": "scout-atlas.png",
+    "rect": [
+      1024,
+      512,
+      1536,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "eat_1": {
+    "atlas": "snack-jump-atlas.png",
+    "rect": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "height_scale": 1
+  },
+  "eat_2": {
+    "atlas": "snack-jump-atlas.png",
+    "rect": [
+      512,
+      0,
+      1024,
+      512
+    ],
+    "height_scale": 1
+  },
+  "eat_3": {
+    "atlas": "snack-jump-atlas.png",
+    "rect": [
+      1024,
+      0,
+      1536,
+      512
+    ],
+    "height_scale": 1
+  },
+  "jump_crouch": {
+    "atlas": "snack-jump-atlas.png",
+    "rect": [
+      0,
+      512,
+      512,
+      1024
+    ],
+    "height_scale": 0.86
+  },
+  "jump_air": {
+    "atlas": "snack-jump-atlas.png",
+    "rect": [
+      512,
+      512,
+      1024,
+      1024
+    ],
+    "height_scale": 0.94
+  },
+  "jump_land": {
+    "atlas": "snack-jump-atlas.png",
+    "rect": [
+      1024,
+      512,
+      1536,
+      1024
+    ],
+    "height_scale": 0.86
+  },
+  "talk_1": {
+    "atlas": "mood-atlas.png",
+    "rect": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "height_scale": 1
+  },
+  "talk_2": {
+    "atlas": "mood-atlas.png",
+    "rect": [
+      512,
+      0,
+      1024,
+      512
+    ],
+    "height_scale": 1
+  },
+  "worry_1": {
+    "atlas": "mood-atlas.png",
+    "rect": [
+      1024,
+      0,
+      1536,
+      512
+    ],
+    "height_scale": 1
+  },
+  "worry_2": {
+    "atlas": "mood-atlas.png",
+    "rect": [
+      0,
+      512,
+      512,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "sad_1": {
+    "atlas": "mood-atlas.png",
+    "rect": [
+      512,
+      512,
+      1024,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "sad_2": {
+    "atlas": "mood-atlas.png",
+    "rect": [
+      1024,
+      512,
+      1536,
+      1024
+    ],
+    "height_scale": 1
+  },
+  "point_1": {
+    "atlas": "point-atlas.png",
+    "rect": [
+      0,
+      0,
+      768,
+      1024
+    ]
+  },
+  "point_2": {
+    "atlas": "point-atlas.png",
+    "rect": [
+      768,
+      0,
+      1536,
+      1024
+    ]
+  },
+  "field_binoc_up": {
+    "atlas": "field-atlas.png",
+    "rect": [
+      0,
+      0,
+      512,
+      512
+    ]
+  },
+  "field_binoc_down": {
+    "atlas": "field-atlas.png",
+    "rect": [
+      512,
+      0,
+      1024,
+      512
+    ]
+  },
+  "field_call": {
+    "atlas": "field-atlas.png",
+    "rect": [
+      1024,
+      0,
+      1536,
+      512
+    ]
+  },
+  "field_bashful": {
+    "atlas": "field-atlas.png",
+    "rect": [
+      0,
+      512,
+      512,
+      1024
+    ]
+  },
+  "field_fist": {
+    "atlas": "field-atlas.png",
+    "rect": [
+      512,
+      512,
+      1024,
+      1024
+    ]
+  },
+  "field_book": {
+    "atlas": "field-atlas.png",
+    "rect": [
+      1024,
+      512,
+      1536,
+      1024
+    ]
+  },
+  "mood15_pout": {
+    "atlas": "mood-v15-atlas.png",
+    "rect": [
+      0,
+      0,
+      341,
+      768
+    ]
+  },
+  "mood15_soften": {
+    "atlas": "mood-v15-atlas.png",
+    "rect": [
+      341,
+      0,
+      683,
+      768
+    ]
+  },
+  "mood15_forgive": {
+    "atlas": "mood-v15-atlas.png",
+    "rect": [
+      683,
+      0,
+      1024,
+      768
+    ]
+  },
+  "mood15_pat": {
+    "atlas": "mood-v15-atlas.png",
+    "rect": [
+      0,
+      768,
+      341,
+      1536
+    ]
+  },
+  "mood15_think": {
+    "atlas": "mood-v15-atlas.png",
+    "rect": [
+      341,
+      768,
+      683,
+      1536
+    ]
+  },
+  "mood15_tank": {
+    "atlas": "mood-v15-atlas.png",
+    "rect": [
+      683,
+      768,
+      1024,
+      1536
+    ]
+  }
+}

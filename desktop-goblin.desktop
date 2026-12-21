@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Yukari
+GenericName=Desktop Companion
+Comment=Interact with your cheerful animated desktop companion
+Exec=desktop-goblin
+Icon=desktop-goblin
+Terminal=false
+Categories=Game;Amusement;
+StartupNotify=true
